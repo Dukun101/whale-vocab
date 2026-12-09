@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鲸鱼背单词 · WhaleVocab</title>
+<meta name="description" content="基于间隔重复（SM-2）的英语单词记忆网页应用：卡片、选择、拼写、发音、打卡统计。">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐋</text></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f6fed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="logo">🐋</span><span>鲸鱼背单词</span></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="chip" id="hdrSub"></span>
+      <button class="ghost" id="closeModalBtn" style="display:none"></button>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <div class="kbdhint" id="kbdHint"></div>
+
+  <footer>
+    间隔重复（SM-2）· 主动回忆 · 发音跟读<br>
+    数据仅保存在本机浏览器 · 可导出/导入
+  </footer>
+</div>
+
+<!-- 设置 / 统计弹层 -->
+<div id="modal" class="hidden" style="position:fixed;inset:0;background:rgba(8,12,20,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50;backdrop-filter:blur(3px)">
+  <div class="card" style="width:100%;max-width:760px;border-radius:20px 20px 0 0;padding:18px;max-height:86vh;overflow:auto">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <b id="modalTitle" style="font-size:16px">统计与设置</b>
+      <button class="ghost" id="closeModal">关闭</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="words.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
